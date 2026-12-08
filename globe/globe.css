@@ -83,6 +83,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tally .x b{color:var(--bad-b)}
 .tally p{display:flex;gap:18px}
 .tally p+p{margin-top:6px}   /* 第二行：网站拦下、SSH 拦下 */
+/* 桌面：今天的四个数是“人”这一侧的事，摆在右栏最上面一排（数字在上、说的是什么在下）；站表从它下面开始 */
+@media (min-width:761px){
+  .tally{position:fixed;right:32px;top:28px;width:300px;margin:0;display:flex;gap:0;justify-content:space-between}
+  .tally p{display:contents}
+  .tally span{display:flex;flex-direction:column;gap:6px;font-size:10px;letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+  .tally span:last-child{text-align:right}
+  .tally span+span::before{content:none}
+  .tally b{font:300 21px/1 var(--mono);margin:0}
+  aside.side{top:92px;gap:20px}
+}
 .legend{margin-top:12px;font-size:10.5px;color:var(--dim);letter-spacing:.08em}
 .legend:empty{display:none}
 .legend span{display:flex;align-items:center;gap:8px;margin-top:4px}
@@ -90,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 切换器：夜 / 昼 两组，每项一个小色样 + 名字；鼠标移上去露出键位 */
 /* 画法切换：顶部正中排一行（地球上方、两栏之间；刊头底下要留给服务器那一栏） */
-.styles{position:fixed;left:360px;right:320px;top:24px;display:flex;justify-content:center;gap:18px;pointer-events:auto}
+.styles{position:fixed;left:360px;right:356px;top:24px;display:flex;justify-content:center;gap:18px;pointer-events:auto}
 .styles .grp{display:flex;align-items:center;gap:1px}
 .styles button{position:relative;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border-radius:999px;color:var(--faint);font-size:11px;letter-spacing:.1em;transition:color .25s,background-color .25s}
 .styles button:hover{color:var(--dim)}
@@ -102,7 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .styles:hover kbd{opacity:.8}
 
 /* 右侧：人 / 机器两张榜 + 此刻 */
-.side{position:fixed;right:32px;top:30px;bottom:112px;width:264px;display:flex;flex-direction:column;gap:26px;pointer-events:none;user-select:none}
+.side{position:fixed;right:32px;top:30px;bottom:112px;width:300px;display:flex;flex-direction:column;gap:26px;pointer-events:none;user-select:none}
 .side h3{font:500 11px var(--head);letter-spacing:.24em;color:var(--dim);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;justify-content:space-between}
 .side h3.cold{margin-top:18px;color:var(--cold-h)}
 .side h3 span{font-size:10px;letter-spacing:.14em;color:var(--faint)}
@@ -128,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 导演字幕：纪录片式的一行，出现在地球左下 */
 /* 导演的字幕：放在地球下面、两栏中间 */
-.cap{position:fixed;left:360px;right:320px;bottom:104px;width:max-content;max-width:410px;margin:0 auto;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .9s,transform .9s;padding-left:14px;border-left:1px solid var(--cap-line)}
+.cap{position:fixed;left:360px;right:356px;bottom:104px;width:max-content;max-width:410px;margin:0 auto;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .9s,transform .9s;padding-left:14px;border-left:1px solid var(--cap-line)}
 .cap.on{opacity:1;transform:none;animation:capout 6.2s forwards}
 @keyframes capout{0%,82%{opacity:1}100%{opacity:0}}
 .cap .k{display:block;font-size:10px;letter-spacing:.42em;color:var(--warm);opacity:.75;margin-bottom:7px}
